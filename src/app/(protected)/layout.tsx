@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { logoutAction } from "@/actions/auth-actions";
 import { LayoutDashboard, ClipboardList, Search, Bell } from "lucide-react";
+import { MobileSidebar } from "@/components/mobile-sidebar";
 
 export default async function ProtectedLayout({
   children,
@@ -77,26 +78,9 @@ export default async function ProtectedLayout({
         </div>
       </aside>
 
-      {/* Mobile Topbar (Sticky, hidden on desktop) */}
-      <header className="flex md:hidden items-center justify-between px-4 h-14 border-b border-border bg-white sticky top-0 z-30">
-        <Link href="/dashboard" className="flex items-center space-x-2 text-sm font-mono font-bold uppercase tracking-widest text-foreground">
-          <span className="h-2.5 w-2.5 bg-foreground inline-block" />
-          <span>Aura</span>
-        </Link>
-        
-        <div className="flex items-center space-x-3">
-          <nav className="flex items-center space-x-3 text-xs font-mono font-medium uppercase tracking-wider text-muted-foreground mr-1">
-            <Link href="/dashboard" className="hover:text-foreground">Overview</Link>
-            <Link href="/todos" className="hover:text-foreground">Tasks</Link>
-            <Link href="/todos/client-search" className="hover:text-foreground">Search</Link>
-          </nav>
-          <form action={logoutAction}>
-            <button type="submit" className="text-[10px] font-mono font-bold text-muted-foreground border border-border rounded-sm px-2 py-0.5 hover:bg-secondary transition-all uppercase">
-              Out
-            </button>
-          </form>
-        </div>
-      </header>
+      {/* Mobile Topbar & Drawer (Sticky, hidden on desktop) */}
+      <MobileSidebar session={session} />
+
 
       {/* Main content pane */}
       <div className="flex-1 flex flex-col min-w-0">

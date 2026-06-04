@@ -2,6 +2,7 @@ import Link from "next/link";
 import { auth } from "@/auth";
 import { Button } from "@/components/ui/button";
 import { logoutAction } from "@/actions/auth-actions";
+import { MobileNavbarMenu } from "@/components/mobile-navbar-menu";
 
 export async function Navbar() {
   const session = await auth();
@@ -14,7 +15,8 @@ export async function Navbar() {
           <span>Aura</span>
         </Link>
         
-        <nav className="flex items-center space-x-6 text-xs font-mono font-medium uppercase tracking-wider text-muted-foreground">
+        {/* Desktop Navigation Links */}
+        <nav className="hidden md:flex items-center space-x-6 text-xs font-mono font-medium uppercase tracking-wider text-muted-foreground">
           <Link href="/" className="hover:text-foreground transition-colors">Home</Link>
           <Link href="/about" className="hover:text-foreground transition-colors">About</Link>
           <Link href="/stats" className="hover:text-foreground transition-colors">Stats</Link>
@@ -27,10 +29,11 @@ export async function Navbar() {
           )}
         </nav>
 
-        <div className="flex items-center space-x-3">
+        {/* Desktop Auth Section */}
+        <div className="hidden md:flex items-center space-x-3">
           {session ? (
             <div className="flex items-center space-x-3">
-              <span className="text-xs font-mono text-muted-foreground uppercase hidden md:inline">
+              <span className="text-xs font-mono text-muted-foreground uppercase">
                 User: <span className="font-bold text-foreground">{session.user?.name}</span>
               </span>
               <form action={logoutAction}>
@@ -50,7 +53,11 @@ export async function Navbar() {
             </div>
           )}
         </div>
+
+        {/* Mobile Navigation Trigger */}
+        <MobileNavbarMenu session={session} />
       </div>
     </header>
   );
 }
+
